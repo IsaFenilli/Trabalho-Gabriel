@@ -1,0 +1,141 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f0f7f4;
+  color: #2c3e50;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background-color: #45006f;
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+main {
+  flex: 1;
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.historico-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 2px 8px rgba(45,134,89,0.15);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+thead {
+  background-color: #b268f3;
+  color: white;
+}
+
+th, td {
+  padding: 0.75rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  font-size: 1rem;
+}
+
+tbody tr:hover {
+  background-color: #e6f0f3;
+}
+
+.status {
+  font-size: 1.5rem;
+  display: inline-block;
+  width: 1.8rem;
+  height: 1.8rem;
+  line-height: 1.8rem;
+  border-radius: 50%;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+}
+
+.verde {
+  background-color: #14ff89;
+}
+
+.amarelo {
+  background-color: #ffdc50;
+  color: #333;
+}
+
+.vermelho {
+  background-color: #e10000;
+}
+
+h1 {
+  font-family: initial;
+}
+
+/* Estilo para o container da descrição */
+.descricao-dia-container {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.descricao-dia-container label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+  color: #2c3e50;
+}
+
+.descricao-dia-container select,
+.descricao-dia-container textarea {
+  width: 100%;
+  max-width: 700px;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1.5px solid #b268f3;
+  border-radius: 8px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: border-color 0.3s ease;
+  margin-bottom: 1rem;
+}
+
+.descricao-dia-container select:focus,
+.descricao-dia-container textarea:focus {
+  outline: none;
+  border-color: #45006f;
+  box-shadow: 0 0 5px rgba(69, 0, 111, 0.5);
+}
+
+.descricao-dia-container textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.descricao-dia-container button {
+  background-color: #45006f;
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.descricao-dia-container button:hover {
+  background-color: #b268f3;
+}

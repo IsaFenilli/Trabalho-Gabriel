@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Histórico de Hábitos</title>
+  <link rel="stylesheet" href="historico.css" />
+</head>
+<body>
+  <header>
+    <h1>HISTÓRICO DE HÁBITOS</h1>
+  </header>
+  <main>
+    <section class="historico-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Exercício</th>
+            <th>Alimentação</th>
+            <th>Sono</th>
+            <th>Água</th>
+            <th>Saúde Mental</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>27/08</td>
+            <td><span class="status verde" title="Saudável">✔️</span></td>
+            <td><span class="status amarelo" title="Parcialmente ok">⚠️</span></td>
+            <td><span class="status vermelho" title="Não saudável">❌</span></td>
+            <td><span class="status verde" title="Saudável">✔️</span></td>
+            <td><span class="status verde" title="Saudável">✔️</span></td>
+          </tr>
+          <tr>
+            <td>28/08</td>
+            <td><span class="status verde" title="Saudável">✔️</span></td>
+            <td><span class="status verde" title="Saudável">✔️</span></td>
+            <td><span class="status verde" title="Saudável">✔️</span></td>
+            <td><span class="status amarelo" title="Parcialmente ok">⚠️</span></td>
+            <td><span class="status vermelho" title="Não saudável">❌</span></td>
+          </tr>
+          <tr>
+            <td>29/08</td>
+            <td><span class="status amarelo" title="Parcialmente ok">⚠️</span></td>
+            <td><span class="status verde" title="Saudável">✔️</span></td>
+            <td><span class="status verde" title="Saudável">✔️</span></td>
+            <td><span class="status verde" title="Saudável">✔️</span></td>
+            <td><span class="status amarelo" title="Parcialmente ok">⚠️</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="descricao-dia-container">
+        <label for="data-descricao">Selecione a data para escrever:</label>
+        <select id="data-descricao" name="data-descricao" aria-label="Selecione a data para descrever">
+          <option value="27/08">27/08</option>
+          <option value="28/08">28/08</option>
+          <option value="29/08">29/08</option>
+        </select>
+
+        <label for="descricao-dia">Escreva como foi seu dia:</label>
+        <textarea id="descricao-dia" name="descricao-dia" placeholder="Escreva aqui suas observações..."></textarea>
+        <button type="button" id="salvar-descricao">Salvar</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const selectData = document.getElementById('data-descricao');
+    const textareaDescricao = document.getElementById('descricao-dia');
+    const btnSalvar = document.getElementById('salvar-descricao');
+
+    function carregarDescricao() {
+      const dataSelecionada = selectData.value;
+      const descricao = localStorage.getItem('descricao_' + dataSelecionada) || '';
+      textareaDescricao.value = descricao;
+    }
+
+    selectData.addEventListener('change', carregarDescricao);
+
+    btnSalvar.addEventListener('click', () => {
+      const dataSelecionada = selectData.value;
+      const descricao = textareaDescricao.value.trim();
+
+      if (descricao.length === 0) {
+        alert('Escreva uma descrição antes de salvar');
+        return;
+      }
+
+      localStorage.setItem('descricao_' + dataSelecionada, descricao);
+      alert('Descrição salva para o dia ' + dataSelecionada + '!');
+    });
+
+    window.addEventListener('load', carregarDescricao);
+  </script>
+</body>
+</html>

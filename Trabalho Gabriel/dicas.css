@@ -1,0 +1,61 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #e6f0f3;
+  color: #2c3e50;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  background-color:  #45006f;
+  color: white;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+main {
+  flex: 1;
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.dicas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.dica {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(74,144,226,0.2);
+  transition: transform 0.3s ease;
+}
+
+.dica:hover {
+  transform: translateY(-5px);
+}
+
+.dica h2 {
+  color: #b268f3;
+  margin-bottom: 0.5rem;
+}
+
+.dica p {
+  font-size: 1.1rem;
+  line-height: 1.4;
+}
+
+h1{
+  font-family: initial;
+}
